@@ -8,6 +8,6 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
-# Back to nobody, as upstream runs it: Chrome's sandbox is off, the container is the wall.
-USER 65534:65534
+# Starts as root only to read /data/options.json (root-only); run.sh then drops to nobody
+# (65534) before starting dashcast, as upstream runs it: Chrome's sandbox is off, the container is the wall.
 ENTRYPOINT ["/run.sh"]

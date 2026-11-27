@@ -16,4 +16,5 @@ fi
 
 export HA_URL HA_TOKEN DASHCAST_KEY DASHCAST_WARM_FOR DASHCAST_WARM_COUNT
 export HOME=/tmp LISTEN=:9555
-exec /usr/local/bin/dashcast
+# Drop root: Chrome runs without its sandbox, so it must not run as root.
+exec setpriv --reuid=65534 --regid=65534 --clear-groups --inh-caps=-all /usr/local/bin/dashcast
